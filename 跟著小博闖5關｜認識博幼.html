@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>跟著小博闖5關｜認識博幼</title>
+<style>
+:root{--bg:#fff6dc;--card:#fffdf5;--tx:#4a3418;--sub:#8a6a3c;--or:#f59a2b;--or2:#ffd9a0;--ok:#3f9d5a;--no:#d9604c;--sh:0 4px 12px rgba(160,110,30,.18);--s1:#bfe6ff;--s2:#fff3c9;--gr:#9ed48a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2b2113;--card:#3a2d1b;--tx:#fbefd5;--sub:#d2b88a;--or2:#6b4a1c;--sh:0 4px 12px rgba(0,0,0,.4);--s1:#25405a;--s2:#4a3d22;--gr:#3d6a3a}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+#app{max-width:480px;margin:0 auto;min-height:100vh;padding:10px 12px 20px;display:flex;flex-direction:column;gap:10px;overflow-x:hidden}
+.top{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.pill{background:var(--or);color:#fff;border-radius:16px;padding:4px 11px;font-size:13px;font-weight:700;white-space:nowrap}
+.btn{border:0;background:var(--or);color:#fff;font-size:16px;font-weight:700;padding:12px 18px;border-radius:16px;box-shadow:var(--sh);cursor:pointer}
+.btn.ghost{background:var(--card);color:var(--tx);border:2px solid var(--or2)}
+.scene{position:relative;height:128px;border-radius:22px;overflow:hidden;background:linear-gradient(var(--s1),var(--s2));box-shadow:var(--sh)}
+.scene .gd{position:absolute;left:0;right:0;bottom:0;height:34px;background:var(--gr);border-top:3px solid rgba(0,0,0,.08)}
+.cl{position:absolute;font-size:24px;opacity:.8;animation:dr 18s linear infinite}@keyframes dr{from{transform:translateX(-30px)}to{transform:translateX(60px)}}
+.nd{position:absolute;top:8px;transform:translateX(-50%);text-align:center;font-size:24px;filter:grayscale(1);opacity:.55;transition:.4s}
+.nd small{display:block;font-size:10px;font-weight:700}.nd.on{filter:none;opacity:1;animation:pop .5s}
+@keyframes pop{50%{transform:translateX(-50%) scale(1.4)}}
+.hero{position:absolute;bottom:10px;width:48px;transform:translateX(-50%);transition:left .9s ease-in-out;z-index:2}
+.hero svg{display:block;overflow:visible}
+.ft{transform-box:fill-box;transform-origin:center}
+.walking svg{animation:bob .3s infinite}.walking .a{animation:st .3s infinite}.walking .b{animation:st .3s infinite reverse}
+@keyframes bob{50%{transform:translateY(-4px)}}@keyframes st{50%{transform:translateY(-5px)}}
+.jump svg{animation:jp .6s}.shake svg{animation:sk .5s}
+@keyframes jp{40%{transform:translateY(-26px) rotate(-8deg)}}@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.say{background:var(--card);border-radius:16px;padding:8px 12px;font-size:14px;font-weight:600;box-shadow:var(--sh);min-height:38px}
+.cf{position:fixed;z-index:20;font-size:20px;pointer-events:none;animation:cf .9s forwards}
+@keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
+.sc{background:var(--card);border-radius:22px;padding:14px;box-shadow:var(--sh);font-size:16px;line-height:1.5;font-weight:700}
+.sc small{display:block;color:var(--or);font-size:12px;margin-bottom:2px}
+.cards{display:grid;grid-template-columns:1fr;gap:10px}
+.card{background:var(--card);color:var(--tx);border:3px solid var(--or2);border-radius:20px;padding:10px 8px;box-shadow:var(--sh);display:flex;flex-direction:row;align-items:center;gap:10px;text-align:left;font-size:15px;line-height:1.4;font-weight:600;cursor:pointer;min-height:58px;transition:transform .15s;font-family:inherit}
+.card:active{transform:scale(.97)}
+.card .ar{flex:none;width:26px;height:26px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}.card .ic{font-size:26px}
+.card.pick{animation:jp .4s}.card.right{border-color:var(--ok);background:#e3f6e6;color:#244}.card.wrong{border-color:var(--no);background:#fde6e1;color:#522}
+.card:disabled{cursor:default}
+.hint{text-align:center;color:var(--sub);font-size:12px}
+.ov{position:fixed;inset:0;background:rgba(40,25,5,.5);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet{width:100%;max-width:480px;max-height:88vh;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));animation:up .3s}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.res{font-size:20px;font-weight:800;margin:0 0 6px}.res.ok{color:var(--ok)}.res.no{color:var(--no)}
+.ans{background:var(--card);border-radius:14px;padding:10px;margin:8px 0;font-size:14px}
+.kc{background:var(--card);border:2px dashed var(--or);border-radius:20px;padding:14px;margin:8px 0}
+.kc .tag{display:inline-block;background:var(--or);color:#fff;border-radius:10px;padding:2px 9px;font-size:12px;font-weight:700}
+.kc .big{font-size:40px;text-align:center}.kc p{margin:6px 0;line-height:1.6;font-size:15px}
+.sdg{display:inline-block;margin-top:6px;font-size:11px;color:var(--sub);border:1px solid var(--or2);border-radius:8px;padding:1px 7px}
+.sheet h2,.pg h2{margin:4px 0 8px;text-align:center}
+ul.pts{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ul.pts li{background:var(--card);border-radius:14px;padding:9px 12px;font-size:15px;line-height:1.5}ul.pts b{display:block;color:var(--or)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st{background:var(--card);border-radius:16px;padding:10px;text-align:center;box-shadow:var(--sh)}.st b{display:block;font-size:22px;color:var(--or)}.st span{font-size:12px;color:var(--sub)}
+.big2{font-size:56px;text-align:center}.mini{font-size:12px;color:var(--sub);text-align:center}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+a{color:var(--or);font-weight:700;word-break:break-all}
+</style></head><body><div id="app"></div>
+<script>
+const SG={1:'SDG 1 消除貧窮',3:'SDG 3 健康與福祉',4:'SDG 4 優質教育',5:'SDG 5 性別平等',8:'SDG 8 合適的工作與經濟成長',10:'SDG 10 減少不平等',16:'SDG 16 和平、正義與健全制度'};
+const IC=[[/課後輔導|課輔|教材|閱讀|英文|數學|測驗|考試|師資/,'📚'],[/娛樂/,'🎮'],[/旅遊/,'🧳'],[/才藝|藝術/,'🎨'],[/體育|運動/,'⚽'],[/醫療/,'🏥'],[/法律|政府/,'⚖️'],[/社工|關心|訪視|輔導/,'🤝'],[/餐|營養/,'🍱'],[/職涯|職場|就業|工作|大學/,'🎓'],[/理財|金融|捐款|獎學金/,'💰'],[/社區|在地|外展|合作|志工|公益/,'🌱'],[/性別|尊重/,'⚖️'],[/介入/,'🛟'],[/人文|多元/,'🌈'],[/忽略|不處理|停止|取消|放棄|不需要/,'🚫'],[/理念|終止/,'🌟'],[/比賽|處罰/,'🏆']];
+const ic=t=>{for(const[r,e]of IC)if(r.test(t))return e;return'💬'};
+
+const L=[
+{n:'認識博幼',e:'🏠',q:[
+['小博發現，有些孩子因為家庭經濟條件及生活環境，沒有足夠的學習資源。',['提供免費課後輔導','舉辦娛樂活動','提供旅遊補助','舉辦才藝比賽'],0,'博幼基金會透過免費課後輔導及學習扶助，協助偏鄉與資源不足家庭的孩子獲得更多教育機會。',4],
+['博幼基金會主要關注哪些孩子？',['所有參加才藝比賽的孩子','偏鄉及資源不足家庭的孩子','只有成績優秀的學生','只有大學生'],1,'博幼關注偏鄉及資源不足家庭的孩子，希望減少家庭條件及地區差異造成的教育落差。',10],
+['博幼的服務主要透過哪兩個專業方向支持孩子？',['體育與藝術','醫療與法律','教育與社工','旅遊與娛樂'],2,'博幼不只提供課業輔導，也透過社工服務關心孩子的生活、家庭及心理需求。',16]],
+s:['認識博幼','🏠',['核心理念：終止貧窮循環，讓知識帶希望回家','服務對象：偏鄉與資源不足家庭的孩子','雙專業：教育＋社工']]},
+{n:'學習不設限',e:'📚',q:[
+['小博發現有些孩子英文、數學及閱讀基礎比較不足。',['提供免費課後輔導','要求孩子自行購買教材','只提供考試答案','讓孩子停止學習'],0,'博幼提供免費課後輔導，主要透過英文、數學及閱讀學習扶助，協助孩子建立基礎學力。',4],
+['兩個孩子的數學程度不同，老師應該怎麼教？',['讓兩個人使用相同進度','只教學習比較快的孩子','依照孩子的學習程度安排教學','要求程度較差的孩子自行補課'],2,'博幼重視因材施教，會依照孩子的學習起點及程度安排適合的教材與教學進度。',4],
+['孩子國中畢業後，博幼的陪伴就結束了嗎？',['是，服務只到國中','只有成績優秀者可以繼續接受協助','不一定，仍有畢業生追蹤及相關支持','畢業後完全不再關心'],2,'博幼持續關注畢業生的升學、生活及職涯發展，透過獎助學金及後續輔導等方式提供支持。',1]],
+s:['學習不設限','📚',['免費課後輔導：英文、數學、閱讀','因材施教：依程度安排進度','畢業生追蹤：升學與職涯']]},
+{n:'陪伴與生活',e:'💛',q:[
+['小博發現一位孩子最近常常不說話，也不太願意和同學互動。',['要求孩子不要想太多','忽略孩子的情況','主動關心並了解孩子的需求','要求孩子自己解決'],2,'博幼透過社工服務關心孩子的生活及心理狀況，提供適當的陪伴與支持。',3],
+['你聽到孩子們說：男生不可以哭，女生不適合當工程師。',['認同這種說法','忽略這個問題','告訴孩子們每個人都應該受到尊重，不應被性別限制','要求大家不要討論性別'],2,'博幼透過性別教育，讓孩子認識性別平等、尊重差異及生活中的性別刻板印象。',5],
+['你發現有些孩子因為家庭經濟狀況，無法穩定獲得餐食及營養補充。',['職涯探索','餐食營養','教材研發','性別教育'],1,'博幼將餐食補助及營養補充納入孩子的生活支持，讓孩子在學習之外，也能獲得基本的健康照顧。',3]],
+s:['陪伴與生活','💛',['社工服務：關心生活、家庭與心理','性別教育：平等與尊重','餐食與營養：基本照顧']]},
+{n:'看見更多可能',e:'🔭',q:[
+['有孩子不知道自己未來可以從事什麼工作，也不知道有哪些升學選擇，你可以帶他認識什麼？',['職涯探索','餐食補助','班級輔導','教材研發'],0,'博幼透過職涯探索、職場參訪及大學巡禮，讓孩子認識不同職業與升學方向。',8],
+['有孩子第一次拿到零用錢，卻不知道如何分配及儲蓄，你可以教他什麼？',['閱讀理解','金融理財教育','性別教育','餐食營養'],1,'金融理財教育能幫助孩子建立金錢管理、儲蓄及理性消費的基本觀念。',8],
+['孩子們除了英文、數學和閱讀，也想接觸科學、藝術及其他有趣的知識，你可以提供什麼？',['多元人文教育','只有課業測驗','餐食補助','社工訪視'],0,'博幼透過多元人文教育，提供孩子接觸不同知識與活動的機會，讓學習不只侷限在課本。',4]],
+s:['看見更多可能','🔭',['職涯探索：認識職業','金融理財教育：學會儲蓄','多元人文教育：學習不只在課本']]},
+{n:'公益從你開始',e:'🌟',q:[
+['小博發現偏鄉地區缺乏穩定的課輔老師，博幼可以怎麼做？',['取消課後輔導','只從外地聘請老師','培育在地課輔老師','減少服務學生'],2,'博幼透過在地師資培育，讓社區居民有機會成為課輔老師，建立更穩定的地方教育支持。',10],
+['有位大學生朋友想為偏鄉教育盡一份心力，你會建議他怎麼做？',['只有捐款才算參與','只能自己成立基金會','參與志工、分享資訊或支持公益','等到畢業後再考慮'],2,'公益參與不只有捐款，也可以透過志工服務、資訊分享及資源支持，讓更多人認識偏鄉教育議題。',17],
+['最後一關！請記住博幼最重要的理念。',['讓所有孩子都考上第一志願','讓孩子只重視學業成績','讓孩子不再需要任何幫助','終止貧窮循環，讓知識帶希望回家'],3,'博幼希望透過教育及社工服務，讓孩子擁有學習能力、生活支持及未來選擇，逐步走向自立。',1]],
+s:['公益從你開始','🌟',['在地師資：居民變老師','公益參與：志工、分享、支持','官方網站：boyo.org.tw']]}];
+const AR=['↑','→','↓','←'],CL=['u','r','d','l'],$=document.getElementById('app'),NL=5,NQ=3,T=15,$i=id=>document.getElementById(id);
+let li=0,qi=0,d=0,score=0,streak=0,lock=true,unl=[];let name='小博',col=0;const COLS=[{n:'粉',b:'#ff9ec4',s:'#e0689a',f:'#b84c7c'},{n:'綠',b:'#8fd694',s:'#4aa35a',f:'#2f7d3e'},{n:'黃',b:'#ffd45e',s:'#e8a900',f:'#b8860b'}];const nm=t=>t.replaceAll('小博',name);
+const px=n=>6+n/T*88;
+const M={n:'M19 34q5 4 10 0',h:'M17 32q7 9 14 0',s:'M19 38q5-5 10 0'};
+const hero=(m,k=col)=>`<svg viewBox="0 0 48 58" width="48" height="58"><rect x="2" y="22" width="10" height="20" rx="5" fill="${COLS[k].s}"/><ellipse class="ft a" cx="17" cy="54" rx="7" ry="4" fill="${COLS[k].f}"/><ellipse class="ft b" cx="31" cy="54" rx="7" ry="4" fill="${COLS[k].f}"/><path d="M24 7q-1-6 6-6q0 6-6 6" fill="#3f9d5a"/><circle cx="24" cy="29" r="22" fill="${COLS[k].b}" stroke="${COLS[k].s}" stroke-width="2"/><circle cx="11" cy="34" r="3.5" fill="#ff8f8f" opacity=".6"/><circle cx="37" cy="34" r="3.5" fill="#ff8f8f" opacity=".6"/>${m==='h'?'<path d="M14 26q3-5 6 0M28 26q3-5 6 0" stroke="#4a3418" fill="none" stroke-width="2.4" stroke-linecap="round"/>':'<circle cx="17" cy="26" r="2.8" fill="#4a3418"/><circle cx="31" cy="26" r="2.8" fill="#4a3418"/>'}<path d="${M[m]}" stroke="#4a3418" fill="none" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+const say=t=>{$i('say').innerHTML='<b>'+name+'：</b>'+t};
+const mood=m=>{$i('hero').innerHTML=hero(m)};
+function anim(c){const h=$i('hero');h.classList.add(c);setTimeout(()=>h.classList.remove(c),900)}
+let seen=[];
+const ST=['今天是你上工的第一天！你還不太熟悉博幼，同事帶你走進課輔中心，先來認識這裡在做什麼、陪伴哪些孩子。','課輔時間到了！孩子們陸續走進教室，每個人的學習程度都不一樣，你要想想怎麼陪他們把基礎打好。','下課後，你發現孩子們的狀況不只和課業有關。身為社工，你要多看看他們的心情、想法與生活。','孩子們開始好奇：長大後可以做什麼？你要幫他們打開眼界，看見更多未來的選擇。','第一天快結束了！你發現，要讓孩子被長久支持，需要社區與更多人的力量。最後一站，一起看看公益能怎麼開始。'];
+function modal(id,h){const o=document.createElement('div');o.className='ov';o.id=id;o.style.cssText='align-items:center;padding:16px';o.innerHTML='<div class="sheet" style="border-radius:26px;text-align:center">'+h+'</div>';document.body.appendChild(o)}
+function stageModal(i){modal('stg',`<div class="big2">${L[i].e}</div><span class="pill">第${i+1}站</span><h2>${L[i].n}</h2><p style="line-height:1.7;font-size:16px;margin:0 0 6px">${ST[i]}</p><div class="row"><button class="btn" onclick="$i('stg').remove();lock=false">開始任務 →</button></div>`)}
+function premise(){modal('pre',`<div class="big2">🧑‍💼</div><h2>假設你現在是博幼基金會的社工</h2><p style="line-height:1.7;font-size:16px;margin:0 0 6px">你會怎麼做？<br>接下來 5 站，你會遇到孩子、老師與社區的各種情境。選出最適合的做法，一起認識博幼怎麼陪孩子長大。</p><div class="row"><button class="btn" onclick="$i('pre').remove()">接受任務！</button></div>`)}
+function pickc(k){col=k;$i('cp').innerHTML=COLS.map((c,j)=>`<button class="card" style="flex-direction:column;min-height:0;padding:8px 16px;${j===k?'border-color:var(--or);background:var(--or2)':''}" onclick="pickc(${j})">${hero('h',j)}<span>${c.n}色</span></button>`).join('')}
+function intro(){lock=true;$.innerHTML=`<div class="pg" style="text-align:center"><div class="big2">🏫</div><h2>跟著小博闖5關</h2><p class="mini" style="font-size:14px">1分鐘認識博幼基金會</p><div class="st"><b style="font-size:15px;color:var(--tx)">1. 幫你的社工角色取個名字</b><input id="nm" maxlength="6" placeholder="小博" value="${name==='小博'?'':name}" style="margin-top:8px;width:100%;font-size:18px;text-align:center;padding:10px;border-radius:14px;border:2px solid var(--or2);background:var(--bg);color:var(--tx);font-family:inherit"></div><div class="st" style="margin-top:10px"><b style="font-size:15px;color:var(--tx)">2. 選擇角色顏色</b><div class="row" id="cp"></div></div><div class="row"><button class="btn" onclick="go()">出發！🚶</button></div></div>`;pickc(col)}
+function go(){name=$i('nm').value.replace(/[<>&"']/g,'').trim()||'小博';start();premise()}
+function start(){
+ li=qi=d=score=streak=0;unl=[];seen=[];
+ $.innerHTML=`<div class="top" id="hd"></div><div class="scene"><span class="cl" style="left:12%;top:40px">☁️</span><span class="cl" style="left:55%;top:52px;animation-duration:24s">☁️</span>${L.map((l,k)=>`<div class="nd" id="n${k}" style="left:${px((k+1)*NQ)}%">${l.e}<small>${k+1}</small></div>`).join('')}<div class="gd"></div><div class="hero" id="hero" style="left:${px(0)}%"></div></div><div class="say" id="say"></div><div id="qa"></div>`;
+ mood('n');upd();ask();
+}
+function upd(){
+ $i('hd').innerHTML=`<span class="pill">第${li+1}/${NL}站 ${L[li].e} ${L[li].n}</span><span class="pill" style="background:#e8a900">⭐ ${score}${streak>=2?' 🔥'+streak:''}</span><button class="btn ghost" style="padding:5px 10px;font-size:13px" onclick="cardsList()">🗂️ ${unl.length}/${NL}</button>`;
+ L.forEach((l,k)=>$i('n'+k)&&$i('n'+k).classList.toggle('on',unl.includes(k)));
+}
+function ask(){
+ const q=L[li].q[qi];lock=false;if(qi===0&&!seen[li]){seen[li]=1;lock=true;stageModal(li)}
+ $i('qa').innerHTML=`<div class="sc"><small>第${li+1}站・第${qi+1}/${NQ}題</small>${nm(q[0])}</div><div class="cards" style="margin-top:10px">${[0,1,2,3].map(i=>`<button class="card ${CL[i]}" data-i="${i}" onclick="pick(${i})"><span class="ar">${'ABCD'[i]}</span><span class="ic">${ic(q[1][i])}</span>${q[1][i]}</button>`).join('')}</div><div class="hint" style="margin-top:8px">點選答案，或按鍵盤 A–D／1–4</div>`;
+ say(qi===0?`來到「${L[li].n}」！幫我選最適合的卡牌吧～`:'下一題，加油！');
+}
+function burst(){const r=$i('hero').getBoundingClientRect();for(let i=0;i<12;i++){const s=document.createElement('span');s.className='cf';s.textContent=['⭐','✨','💛','🎉'][i%4];s.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+10}px;--dx:${Math.random()*160-80}px;--dy:${-30-Math.random()*90}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),950)}}
+function pick(i){
+ if(lock)return;lock=true;
+ const q=L[li].q[qi],ok=i===q[2];
+ if(ok){score++;streak++;mood('h');anim('jump');burst();say(streak>=3?`連對 ${streak} 題！太厲害了🔥`:'答對了！我們繼續前進！')}
+ else{streak=0;mood('s');anim('shake');say('沒關係，學到新知識也很棒！')}
+ upd();
+ document.querySelectorAll('.card').forEach(c=>{const k=+c.dataset.i;c.disabled=true;if(k===i)c.classList.add('pick');if(k===q[2])c.classList.add('right');else if(k===i)c.classList.add('wrong')});
+ setTimeout(()=>fb(ok,q),750);
+}
+function fb(ok,q){
+ const last=qi===NQ-1,o=document.createElement('div');o.className='ov';o.id='fb';
+ o.innerHTML=`<div class="sheet"><p class="res ${ok?'ok':'no'}">${ok?'🎉 答對了！':'💡 差一點點！'}</p><div class="ans">正確答案：${'ABCD'[q[2]]}. ${q[1][q[2]]}</div><div class="kc"><span class="tag">你學到了</span><div class="big">${ic(q[1][q[2]])}</div><p>${q[3]}</p>${SG[q[4]]?`<span class="sdg">${SG[q[4]]}</span>`:''}</div><div class="row"><button class="btn" id="nx" onclick="next()">${last?'小博出發去下一站 🚶':'繼續前進 🚶'}</button></div></div>`;
+ document.body.appendChild(o);
+}
+function next(){
+ $i('fb').remove();d++;
+ const h=$i('hero');h.style.left=px(d)+'%';h.classList.add('walking');mood('n');say('走啊走～');
+ const last=qi===NQ-1;
+ setTimeout(()=>{h.classList.remove('walking');
+  if(last){unl.push(li);upd();say(`抵達第 ${li+1} 站！獲得一張知識卡 ✨`);anim('jump');setTimeout(()=>sum(li,true),500)}
+  else{qi++;ask()}},950);
+}
+function sumHtml(i){const s=L[i].s;return`<div class="big2">${s[1]}</div><h2>第${i+1}站｜${s[0]}</h2><ul class="pts">${s[2].map(p=>{const k=p.indexOf('：');return k<0?`<li>${p}</li>`:`<li><b>${p.slice(0,k)}</b>${p.slice(k+1)}</li>`}).join('')}</ul>`}
+function sum(i,flow){
+ const o=document.createElement('div');o.className='ov';o.id='sm';
+ o.innerHTML=`<div class="sheet">${sumHtml(i)}<p class="mini">📚 知識卡已解鎖</p><div class="row"><button class="btn" onclick="${flow?'after()':"$i('sm').remove()"}">${flow?(li===NL-1?'抵達終點 🏁':'前往第'+(li+2)+'站 →'):'關閉'}</button></div></div>`;
+ document.body.appendChild(o);
+}
+function after(){$i('sm').remove();if(li===NL-1){final();return}li++;qi=0;mood('n');upd();ask()}
+function cardsList(){
+ if($i('cl'))return;
+ const o=document.createElement('div');o.className='ov';o.id='cl';
+ o.innerHTML=`<div class="sheet"><h2>🗂️ 知識卡（${unl.length}/${NL}）</h2><div class="grid">${L.map((l,i)=>unl.includes(i)?`<button class="card" style="grid-column:auto" onclick="$i('cl').remove();sum(${i},false)"><span class="ic">${l.s[1]}</span>${l.s[0]}</button>`:`<div class="card" style="opacity:.45;cursor:default"><span class="ic">🔒</span>第${i+1}站</div>`).join('')}</div><div class="row"><button class="btn ghost" onclick="$i('cl').remove()">關閉</button></div></div>`;
+ document.body.appendChild(o);
+}
+function final(){
+ lock=true;
+ const S=[['🏫','17','課輔中心'],['🧒','2,421','課輔學生'],['👩‍🏫','558','在地課輔老師'],['🤝','69','外展合作單位'],['🎒','1,175','外展服務學生'],['💻','65','免費教學網站'],['🎓','2,563','追蹤畢業生']];
+ $.innerHTML=`<div class="pg"><div class="big2">🏁🧸</div><h2 style="margin:0">恭喜${name}抵達終點！</h2>
+ <div class="grid" style="margin-top:10px"><div class="st"><b>${NL}</b><span>完成站數</span></div><div class="st"><b>${T}</b><span>完成題目</span></div><div class="st"><b>${score} ⭐</b><span>答對題數</span></div><div class="st"><b>${Math.round(score/T*100)}%</b><span>答對率</span></div></div>
+ <div class="kc" style="margin-top:10px"><b>你知道嗎？博幼目前的服務成果</b><div class="grid" style="margin-top:8px">${S.map(s=>`<div class="st"><div style="font-size:26px">${s[0]}</div><b>${s[1]}</b><span>${s[2]}</span></div>`).join('')}</div><p class="mini">資料來源：博幼基金會官方網站，2026年5月公布</p></div>
+ <p style="text-align:center;font-weight:700;line-height:1.6">公益不一定要從很大的事情開始，認識、分享、參與，也是一種力量。</p>
+ <div class="row"><a class="btn" style="text-decoration:none;color:#fff" href="https://www.boyo.org.tw/boyoV2/" target="_blank" rel="noopener">前往官方網站</a><button class="btn ghost" onclick="cardsList()">🗂️ 知識卡</button><button class="btn ghost" onclick="intro()">🔄 再玩一次</button></div></div>`;
+ scrollTo(0,0);
+}
+addEventListener('keydown',e=>{
+ if($i('fb')){if(e.key==='Enter'||e.key===' '){e.preventDefault();$i('nx').click()}return}
+ const m={1:0,2:1,3:2,4:3,a:0,b:1,c:2,d:3}[e.key.toLowerCase()];
+ if(m!==undefined&&!lock&&!$i('sm')&&!$i('cl')){e.preventDefault();pick(m)}
+});
+intro();
+</script></body></html>
